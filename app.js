@@ -30,7 +30,7 @@ const fbtn=()=>`<button class="fb" data-font aria-haspopup="dialog"><span aria-h
 const head=()=>`<button class="skip" data-skip>${T('skip')}</button><header><div class="in"><a class="brand" href="${go('home')}">${svg('-300 -215 600 430',Art.phone())}${T('name')}</a><div class="set">
  ${langs()}${fbtn()}</div></div></header>
  <nav aria-label="${T('mainNav')}"><ul>${VIEWS.map(v=>`<li><a href="${go(v)}" ${v==view?'aria-current="page"':''}>${mico(v)}<span>${TXT.nav[v][li]}</span></a></li>`).join('')}</ul></nav>`;
-const foot=()=>`<footer><div class="band s src"><div class="in"><h2>${T('srcH')}</h2><p>${T('srcP')}</p><ul>${TXT.src.map(([u,t])=>`<li><a href="${u}" target="_blank" rel="noopener">${L(t)}</a></li>`).join('')}</ul></div></div>
+const foot=()=>`<footer><details class="src"><summary>${T('srcH')}</summary><div class="in"><p>${T('srcP')}</p><ul>${TXT.src.map(([u,t])=>`<li><a href="${u}" target="_blank" rel="noopener">${L(t)}</a></li>`).join('')}</ul></div></details>
  <div class="credit"><a href="${SITE}" target="_blank" rel="noopener"><span>${T('built')}</span>${LOGO}<u dir="ltr">ODDCM.com</u></a></div></footer>`;
 // the button that is always on screen, and the big menu it opens
 const menu=()=>`<div class="dock"><button class="fab" data-menu aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7H24M4 14H24M4 21H24" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>${T('menu')}</button>${fbtn()}</div>
