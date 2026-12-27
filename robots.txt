@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://menatkim.com/sitemap.xml
