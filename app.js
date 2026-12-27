@@ -58,7 +58,7 @@ const learn=()=>`<section class="band"><div class="in"><h1>${T('learnH')}</h1><p
  <section class="band y"><div class="in"><h2>${T('trustH')}</h2><ul class="tl three3">${TXT.trust.map(([a,b],i)=>tile(`<span class="ic">${lico(['screen','wave','id'][i])}</span>`,L(a),L(b))).join('')}</ul></div></section>
  <section class="band b"><div class="in"><h2>${T('sayH')}</h2><ul class="say">${TXT.say.map(s=>`<li>${L(s)}</li>`).join('')}</ul></div></section>
  <section class="band"><div class="in"><h2>${T('prepH')}</h2><ul class="tl three3">${TXT.prep.map(([a,b],i)=>tile(`<span class="ic">${lico(['key','save','bell','mute','house','talk'][i])}</span>`,L(a),L(b))).join('')}</ul><ul class="mo">${['methods','quiz'].map(v=>card(v,TXT.nav[v][li],L(TXT.more[v]),mico(v))).join('')}</ul></div></section>`;
-const video=()=>{const l=LANGS[film??li];return `<video controls playsinline preload="metadata" poster="film-${l}.jpg" src="film-${l}.mp4" aria-label="${T('watch')}"></video>`};
+const video=()=>{const l=LANGS[film??li];return `<video controls playsinline preload="metadata" poster="film-${l}.jpg?v=20261227b" src="film-${l}.mp4?v=20261227b" aria-label="${T('watch')}"></video>`};
 // one scam at a time: arrows, swipe, or pick a picture
 const slide=()=>{const m=TXT.methods[mi_];return `<article class="m"><div class="pic">${pic[m.p]()}</div><div class="mt"><h2 id="mh" tabindex="-1">${L(m.t)}</h2></div>
  <div class="mb say1"><h3>${lico('quote')}${T('say3')}</h3><p>${L(m.s)}</p></div><div class="mb tru"><h3>${lico('eye')}${T('truth')}</h3><p>${L(m.w)}</p></div><div class="mb do"><h3>${lico('ok')}${T('doit')}</h3><p>${L(m.d).replace(/\*\d{4}/g,tel)}</p></div></article>`};
