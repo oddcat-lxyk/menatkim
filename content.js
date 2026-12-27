@@ -14,7 +14,7 @@ const TXT={
  mainNav:['תפריט ראשי','Главное меню','Main menu'],
  tapH:['לחצו על תמונה להסבר.','Нажмите на картинку, чтобы прочитать объяснение.','Tap a picture to read more.'],
  prevM:['הקודמת','Назад','Previous'],nextM:['הבאה','Дальше','Next'],pickM:['כל השיטות','Все схемы','All scams'],
- close:['סגירה','Закрыть','Close'],
+ ig:['אנחנו באינסטגרם','Мы в Instagram','We are on Instagram'],close:['סגירה','Закрыть','Close'],
  skip:['דילוג לתוכן','Перейти к содержанию','Skip to content'],
  contrast:['ניגודיות גבוהה','Высокий контраст','High contrast'],
  lang:['שפה','Язык','Language'],

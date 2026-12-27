@@ -30,13 +30,15 @@ const fbtn=()=>`<button class="fb" data-font aria-haspopup="dialog"><span aria-h
 const head=()=>`<button class="skip" data-skip>${T('skip')}</button><header><div class="in"><a class="brand" href="${go('home')}">${svg('-300 -215 600 430',Art.phone())}${T('name')}</a><div class="set">
  ${langs()}${fbtn()}</div></div></header>
  <nav aria-label="${T('mainNav')}"><ul>${VIEWS.map(v=>`<li><a href="${go(v)}" ${v==view?'aria-current="page"':''}>${mico(v)}<span>${TXT.nav[v][li]}</span></a></li>`).join('')}</ul></nav>`;
-const foot=()=>`<footer><details class="src"><summary>${T('srcH')}</summary><div class="in"><p>${T('srcP')}</p><ul>${TXT.src.map(([u,t])=>`<li><a href="${u}" target="_blank" rel="noopener">${L(t)}</a></li>`).join('')}</ul></div></details>
+const IG=['menatkim_','menatkim_ru','menatkim_en'];
+const insta=()=>`<a class="ig" href="https://www.instagram.com/${IG[li]}/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="22.6" cy="9.4" r=".7"/></svg><span>${T('ig')}<b dir="ltr">@${IG[li]}</b></span></a>`;
+const foot=()=>`<footer><div class="igw">${insta()}</div><details class="src"><summary>${T('srcH')}</summary><div class="in"><p>${T('srcP')}</p><ul>${TXT.src.map(([u,t])=>`<li><a href="${u}" target="_blank" rel="noopener">${L(t)}</a></li>`).join('')}</ul></div></details>
  <div class="credit"><a href="${SITE}" target="_blank" rel="noopener"><span>${T('built')}</span>${LOGO}<u dir="ltr">ODDCM.com</u></a></div></footer>`;
 // the button that is always on screen, and the big menu it opens
 const menu=()=>`<div class="dock"><button class="fab" data-menu aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7H24M4 14H24M4 21H24" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>${T('menu')}</button>${fbtn()}</div>
  <dialog id="menu" aria-labelledby="menuh"><div class="mtop"><h2 id="menuh">${T('menuH')}</h2><button data-close>${T('close')}</button></div>
  <ul class="tiles">${['home','check','help','film','learn','methods','quiz'].map(v=>`<li><a href="${v=='film'?'#film':go(v)}" ${v=='film'?'data-film':'data-nav'} ${v==view?'aria-current="page"':''}>${mico(v)}${v=='film'?T('watch'):TXT.nav[v][li]}</a></li>`).join('')}</ul>
- <h3>${T('lang')}</h3><div class="set">${langs()}</div></dialog>
+ <h3>${T('lang')}</h3><div class="set">${langs()}</div>${insta()}</dialog>
  <dialog id="fontbox" aria-labelledby="fonth"><div class="mtop"><h2 id="fonth">${T('fontH')}</h2><button data-close>${T('close')}</button></div>
  <div class="fonts">${TXT.fonts.map((f,i)=>`<button data-setfont="${i}" aria-pressed="${i==font}"><b class="f${i}" aria-hidden="true">${T('abc')}</b>${L(f)}</button>`).join('')}</div>
  <h3 id="szh">${T('sizeH')}</h3><div class="sz" role="group" aria-labelledby="szh"><button data-step="-1"><b aria-hidden="true">−</b>${T('smaller')}</button><output class="dots" id="dots"></output><button data-step="1"><b aria-hidden="true">+</b>${T('bigger')}</button></div>
