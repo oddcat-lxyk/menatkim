@@ -61,18 +61,23 @@ const learn=()=>`<section class="band"><div class="in"><h1>${T('learnH')}</h1><p
  <section class="band"><div class="in"><h2>${T('prepH')}</h2><ul class="tl three3">${TXT.prep.map(([a,b],i)=>tile(`<span class="ic">${lico(['key','save','bell','mute','house','talk'][i])}</span>`,L(a),L(b))).join('')}</ul><ul class="mo">${['methods','quiz'].map(v=>card(v,TXT.nav[v][li],L(TXT.more[v]),mico(v))).join('')}</ul></div></section>`;
 const video=()=>{const l=LANGS[film??li];return `<video controls playsinline preload="metadata" poster="film-${l}.jpg?v=20261227c" src="film-${l}.mp4?v=20261227c" aria-label="${T('watch')}"></video>`};
 // one scam at a time: arrows, swipe, or pick a picture
-const slide=()=>{const m=TXT.methods[mi_];return `<article class="m"><div class="pic">${pic[m.p]()}</div><div class="mt"><h2 id="mh" tabindex="-1">${L(m.t)}</h2></div>
- <div class="mb say1"><h3>${lico('quote')}${T('say3')}</h3><p>${L(m.s)}</p></div><div class="mb tru"><h3>${lico('eye')}${T('truth')}</h3><p>${L(m.w)}</p></div><div class="mb do"><h3>${lico('ok')}${T('doit')}</h3><p>${L(m.d).replace(/\*\d{4}/g,tel)}</p></div></article>`};
+// the whole scam fits one screen: fit() picks the lightest layout that does (3 and 4 = one part open at a time)
+let lvl=0,part=0;
+const parts=m=>[['say1','quote','say3',L(m.s)],['tru','eye','truth',L(m.w)],['do','ok','doit',L(m.d).replace(/\*\d{4}/g,tel)]];
+const slide=(k=mi_)=>{const m=TXT.methods[k],acc=lvl>2;return `<article class="m"><div class="pic">${pic[m.p]()}</div><div class="mt"><h2 id="mh" tabindex="-1">${L(m.t)}</h2></div>${parts(m).map(([c,ic,h,t],i)=>{const on=!acc||i==part;return `<div class="mb ${c}${on?' on':''}"><h3>${acc?`<button data-part="${i}" aria-expanded="${on}">${lico(ic)}<span>${T(h)}</span></button>`:lico(ic)+T(h)}</h3>${on?`<p>${t}</p>`:''}</div>`}).join('')}</article>`};
 const cnt=()=>`<span class="tel">${mi_+1} / ${TXT.methods.length}</span>`;
-const methods=()=>`<section class="band y car"><div class="in"><h1>${T('mH')}</h1><p class="lead">${T('mP')}</p>
- <div class="cbar" role="group" aria-label="${TXT.nav.methods[li]}"><button data-go="-1">${lico('next','back')}<span>${T('prevM')}</span></button><b id="cnt" aria-live="polite">${cnt()}</b><button data-go="1"><span>${T('nextM')}</span>${lico('next')}</button></div>
- <div id="slide" data-swipe>${slide()}</div><div class="pbar" aria-hidden="true">${TXT.methods.map((m,i)=>`<i class="${i==mi_?'on':''}"></i>`).join('')}</div>
- <div class="cbar low"><button data-go="-1">${lico('next','back')}<span>${T('prevM')}</span></button><button data-go="1"><span>${T('nextM')}</span>${lico('next')}</button></div></div></section>
- <section class="band"><div class="in"><h2>${T('pickM')}</h2><ul class="pick">${TXT.methods.map((m,i)=>`<li><button data-pick="${i}" aria-pressed="${i==mi_}"><span class="pic">${pic[m.p]()}</span>${L(m.t)}</button></li>`).join('')}</ul></div></section>`;
-function show(i,focus){const n=TXT.methods.length,dir=i>mi_?1:-1;mi_=(i+n)%n;const s=document.getElementById('slide');s.innerHTML=slide();document.getElementById('cnt').innerHTML=cnt();
+const methods=()=>`<section class="band y car"><div class="in"><h1>${T('mH')}</h1><div id="slide" data-swipe>${slide()}</div>
+ <div class="cbar" role="group" aria-label="${TXT.nav.methods[li]}"><button data-go="-1">${lico('next','back')}<span>${T('prevM')}</span></button><button class="all" data-all aria-haspopup="dialog"><span>${T('pickM')}</span><b id="cnt" aria-live="polite">${cnt()}</b></button><button data-go="1"><span>${T('nextM')}</span>${lico('next')}</button></div></div></section>
+ <dialog id="allbox" aria-labelledby="allh"><div class="mtop"><h2 id="allh">${T('pickM')}</h2><button data-close>${T('close')}</button></div><ul class="pick">${TXT.methods.map((m,i)=>`<li><button data-pick="${i}" aria-pressed="${i==mi_}"><span class="pic">${pic[m.p]()}</span>${L(m.t)}</button></li>`).join('')}</ul></dialog>`;
+function fit(){const car=app.querySelector('.car');if(!car)return;const s=document.getElementById('slide'),dock=app.querySelector('.dock'),was=part;
+ car.style.minHeight='';const room=innerHeight-dock.offsetHeight-(car.getBoundingClientRect().top+scrollY);
+ for(lvl=0;lvl<5;lvl++){car.dataset.l=lvl;let ok=true;
+  for(let k=0;ok&&k<TXT.methods.length;k++)for(part=0;ok&&part<(lvl>2?3:1);part++){s.innerHTML=slide(k);ok=car.offsetHeight<=room}
+  if(ok)break}
+ lvl=Math.min(lvl,4);part=was;s.innerHTML=slide();car.style.minHeight=Math.max(room,0)+'px'}
+function show(i){const n=TXT.methods.length,dir=i>mi_?1:-1;mi_=(i+n)%n;part=0;const s=document.getElementById('slide');s.innerHTML=slide();document.getElementById('cnt').innerHTML=cnt();
  s.classList.remove('in1','in2');void s.offsetWidth;s.classList.add((dir>0)==(li>0)?'in1':'in2');
- app.querySelectorAll('.pbar i').forEach((x,k)=>x.className=k==mi_?'on':'');app.querySelectorAll('[data-pick]').forEach((x,k)=>x.setAttribute('aria-pressed',k==mi_));
- if(focus){document.querySelector('.cbar').scrollIntoView({block:'start'});document.getElementById('mh').focus({preventScroll:true})}}
+ app.querySelectorAll('[data-pick]').forEach((x,k)=>x.setAttribute('aria-pressed',k==mi_))}
 const help=()=>`<section class="band r"><div class="in"><h1>${T('hH')}</h1><p class="lead">${T('hP')}</p><ul class="nums">${TXT.nums.map(([n,t])=>`<li><a href="tel:${n}"><b>${tel(n)}</b>${L(t)}</a></li>`).join('')}</ul></div></section>
  <section class="band"><h2 class="sr">${T('nowH')}</h2><ol class="in act">${TXT.hs.map(([a,b],i)=>`<li><span class="ai">${lico(['cut','bankk','pol','tap','box','law'][i])}</span><h3>${L(a)}</h3><p>${L(b).replace(/\*\d{4}/g,tel)}</p></li>`).join('')}</ol></section>
  <section class="band y" id="banks"><div class="in"><h2>${T('bankH')}</h2><p class="lead">${T('bankP')}</p><div class="banks">${TXT.banks.map(([n,p])=>`<a href="tel:${p}"><span>${L(n)}</span><b>${tel(p)}</b></a>`).join('')}</div></div></section>`;
@@ -96,7 +101,7 @@ const pages={home,check,methods,learn,quiz,help};
 function draw(){root.lang=LANGS[li];root.dir=li?'ltr':'rtl';root.dataset.view=view;document.title=(view=='home'?'':TXT.nav[view][li]+' · ')+T('name');app.innerHTML=head()+'<main id="main" tabindex="-1">'+pages[view]()+'</main>'+foot()+menu();look()}
 function look(){root.dataset.size=size;root.dataset.font=font;if(hc)root.dataset.contrast='1';else delete root.dataset.contrast;
  app.querySelectorAll('[data-setfont]').forEach((x,i)=>x.setAttribute('aria-pressed',i==font));app.querySelector('[data-contrast]')?.setAttribute('aria-pressed',hc);
- const d=document.getElementById('dots');if(!d)return;d.innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<=size?'on':''}"></i>`).join('')+`<span class="sr">${size+1} / 5</span>`;app.querySelector('[data-step="-1"]').disabled=size==0;app.querySelector('[data-step="1"]').disabled=size==4}
+ const d=document.getElementById('dots');d.innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<=size?'on':''}"></i>`).join('')+`<span class="sr">${size+1} / 5</span>`;app.querySelector('[data-step="-1"]').disabled=size==0;app.querySelector('[data-step="1"]').disabled=size==4;fit()}
 function route(first){const m=/^#(he|ru|en)(?:-(check|methods|learn|quiz|help))?$/.exec(location.hash);
  if(m){const nv=m[2]||'home',nl=LANGS.indexOf(m[1]),ch=nv!=view;if(ch)ck=-1;li=nl;view=nv;store.set('lang',m[1]);draw();if(ch&&!pend){scrollTo(0,0);focusMain()}}
  else if(first){const s=LANGS.indexOf(store.get('lang'));li=s<0?0:s;draw()}
@@ -120,8 +125,10 @@ app.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(!b)re
  else if(d.ck){ck=+d.ck;draw();scrollTo(0,0);ck<0?focusMain():document.getElementById('ckh').focus({preventScroll:true})}
  else if(d.to=='banks'){ev.preventDefault();pend='banks';location.hash=go('help')}
  else if(d.to){ev.preventDefault();mi_=TXT.methods.findIndex(m=>m.id==d.to);location.hash=go('methods')}
- else if(d.go){const low=b.closest('.low');show(mi_+ +d.go,low)}
- else if(d.pick)show(+d.pick,true)
+ else if(d.go)show(mi_+ +d.go)
+ else if('all' in d)document.getElementById('allbox').showModal();
+ else if(d.part){part=+d.part;document.getElementById('slide').innerHTML=slide();app.querySelector(`[data-part="${part}"]`).focus({preventScroll:true})}
+ else if(d.pick){b.closest('dialog').close();show(+d.pick);scrollTo(0,0);document.getElementById('mh').focus({preventScroll:true})}
  else if(d.a!=null){q.picked=+d.a;q.ans[q.i]=+d.a;draw();const x=document.getElementById('qe');x.focus({preventScroll:true});x.scrollIntoView({block:'nearest',behavior:'smooth'})}
  else if(d.q){if(d.q=='again')q=fresh();q.i++;q.picked=null;draw();scrollTo(0,app.querySelector('main').offsetTop);document.getElementById('qf')?.focus({preventScroll:true})}
 });
@@ -131,6 +138,7 @@ let sx=null,sy=0;
 app.addEventListener('touchstart',e=>{sx=e.target.closest('[data-swipe]')?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
 app.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(mi_+((dx<0)==(li>0)?1:-1))});
 app.addEventListener('keydown',e=>{if(view=='methods'&&/^Arrow(Left|Right)$/.test(e.key)&&!e.target.closest('dialog'))show(mi_+((e.key=='ArrowRight')==(li>0)?1:-1))});
+let rz;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(fit)});document.fonts?.ready.then(fit);document.fonts?.addEventListener('loadingdone',fit);
 const boot=s=>{if(s&&s.q)q=s.q;route(true)};
 window.claude?.hot?.snapshot?.(()=>({q}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
