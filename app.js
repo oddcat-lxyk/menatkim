@@ -10,12 +10,13 @@ const svg=(vb,inner)=>`<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
 const tel=n=>`<span class="tel">${n}</span>`;
 const icon={clock:()=>svg('-150 -150 300 300',Art.clock(40)),lock:()=>svg('-130 -135 260 270',Art.lock()),id:()=>svg('-155 -155 310 310',Art.id()),env:()=>svg('-150 -165 300 270',Art.env()),cell:()=>svg('-250 -250 500 500',Art.cell(`<rect x="-62" y="-70" width="124" height="124" rx="28" fill="${C.red}"/><path d="M0 -46 V14 M-26 -8 L0 18 L26 -8" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`))};
 const wide=i=>svg('-250 -250 500 400',i);
-const pic={crook:()=>wide(Art.crook()),bank:()=>wide(Art.crook('bank')),police:()=>wide(Art.crook('police')),tech:()=>wide(Art.crook('tech')),kid:()=>wide(Art.kid('sad')),gran:()=>wide(g(0,45,.95,Art.gran('worry'))),
+const who=n=>`<image href="c-${n}.webp?v=20261227c" x="-250" y="-240" width="500" height="560" preserveAspectRatio="xMidYMin meet"/>`;
+const pic={crook:()=>wide(who('hood')),bank:()=>wide(who('bank')),police:()=>wide(who('police')),tech:()=>wide(who('tech')),kid:()=>wide(who('kid')),gran:()=>wide(who('granw')),
  cell:()=>wide(g(0,-40,.72,Art.cell(`<rect x="-94" y="-150" width="188" height="70" rx="16" fill="${C.red}"/><rect x="-94" y="-60" width="188" height="70" rx="16" fill="${C.blue}"/><path d="M-74 -115 H74 M-74 -25 H40" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`,C.cream))),
  chart:()=>wide(`<rect x="-190" y="-190" width="380" height="270" rx="22" fill="#fff"/><path d="M-150 30 L-80 -20 L-20 0 L50 -90 L140 -150" fill="none" stroke="${C.gr}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 30"/><path d="M-150 40 L-60 46 L30 42 L150 48" stroke="${C.red}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="-60" y="80" width="120" height="50" fill="${C.grey}"/>`),
  env:()=>wide(g(0,-30,1.35,Art.env())),id:()=>wide(g(0,-50,1.35,Art.id(),-5)),
  heart:()=>wide(g(0,-40,.72,Art.cell(`<path d="M0 90 C-160 -20 -90 -140 0 -60 C90 -140 160 -20 0 90Z" transform="scale(.75)" fill="${C.red}"/>`,'#fff'))),
- car:()=>wide(g(0,0,1,Art.crook())+g(-90,70,.85,Art.env(),-8))};
+ car:()=>wide(who('hood')+g(-120,100,.6,Art.env(),-8))};
 const mi={home:'M4 13 L16 3 L28 13 V28 H20 V19 H12 V28 H4Z',film:'M7 4 L27 16 L7 28Z',methods:'M16 3 L30 28 H2Z M16 12 V19 M16 23 V24',quiz:'M5 17 L13 25 L28 7',check:'M13 4 A9 9 0 1 0 13.1 4 M20 20 L28 28',learn:'M16 8 C12 5 6 5 3 6 V26 C6 25 12 25 16 28 C20 25 26 25 29 26 V6 C26 5 20 5 16 8 V28',help:'M16 3 L28 7 V16 C28 23 22 27 16 29 C10 27 4 23 4 16 V7Z M16 9 V17 M16 22 V22.1'};
 const mico=k=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${mi[k]}" fill="${/quiz|methods|help|check|learn/.test(k)?'none':'currentColor'}" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 // line icons (32x32) for tiles and labels
@@ -43,7 +44,7 @@ const menu=()=>`<div class="dock"><button class="fab" data-menu aria-haspopup="d
 const film_=()=>`<section class="band s" id="film"><div class="in film"><div id="vid">${video()}</div><div><h2>${T('watch')}</h2><p class="lead">${T('watchP')}</p><div class="set" role="group" aria-label="${T('filmLang')}">${LN.map((n,i)=>`<button data-filmlang="${i}" lang="${LANGS[i]}" aria-pressed="${i==(film??li)}">${n}</button>`).join('')}</div></div></div></section>`;
 const card=(v,h,p,ic)=>`<li><a href="${go(v)}"><span class="ii">${ic}</span><div><strong>${h}</strong><p>${p}</p></div></a></li>`;
 const home=()=>`
- <section class="hero"><div class="in"><div class="txt"><h1>${T('h1')}</h1><p class="lead">${T('lead')}</p></div><img src="p1.webp" width="496" height="760" alt=""></div></section>
+ <section class="hero"><div class="in"><div class="txt"><h1>${T('h1')}</h1><p class="lead">${T('lead')}</p></div><img src="p1.webp?v=20261227c" width="496" height="760" alt=""></div></section>
  <section class="band tasks"><div class="in"><h2>${T('nowQ')}</h2><ul class="go">${TXT.task.map(([a,b],i)=>`<li class="g${i}"><a href="${go(['check','help','learn'][i])}"><span class="gi">${i==2?mico('learn'):lico(['call','stop'][i])}</span><div><strong>${L(a)}</strong><p>${L(b)}</p></div><span class="arr">${lico('next')}</span></a></li>`).join('')}</ul></div></section>
  <section class="band y"><h2 class="sr">${T('stepsH')}</h2><ol class="in steps">${TXT.steps.map(([a,b],i)=>`<li><div class="sic">${lico(['hand','down','call'][i])}<b>${i+1}</b></div><h3>${L(a)}</h3><p>${L(b)}</p></li>`).join('')}</ol></section>
  ${film_()}
@@ -58,7 +59,7 @@ const learn=()=>`<section class="band"><div class="in"><h1>${T('learnH')}</h1><p
  <section class="band y"><div class="in"><h2>${T('trustH')}</h2><ul class="tl three3">${TXT.trust.map(([a,b],i)=>tile(`<span class="ic">${lico(['screen','wave','id'][i])}</span>`,L(a),L(b))).join('')}</ul></div></section>
  <section class="band b"><div class="in"><h2>${T('sayH')}</h2><ul class="say">${TXT.say.map(s=>`<li>${L(s)}</li>`).join('')}</ul></div></section>
  <section class="band"><div class="in"><h2>${T('prepH')}</h2><ul class="tl three3">${TXT.prep.map(([a,b],i)=>tile(`<span class="ic">${lico(['key','save','bell','mute','house','talk'][i])}</span>`,L(a),L(b))).join('')}</ul><ul class="mo">${['methods','quiz'].map(v=>card(v,TXT.nav[v][li],L(TXT.more[v]),mico(v))).join('')}</ul></div></section>`;
-const video=()=>{const l=LANGS[film??li];return `<video controls playsinline preload="metadata" poster="film-${l}.jpg?v=20261227b" src="film-${l}.mp4?v=20261227b" aria-label="${T('watch')}"></video>`};
+const video=()=>{const l=LANGS[film??li];return `<video controls playsinline preload="metadata" poster="film-${l}.jpg?v=20261227c" src="film-${l}.mp4?v=20261227c" aria-label="${T('watch')}"></video>`};
 // one scam at a time: arrows, swipe, or pick a picture
 const slide=()=>{const m=TXT.methods[mi_];return `<article class="m"><div class="pic">${pic[m.p]()}</div><div class="mt"><h2 id="mh" tabindex="-1">${L(m.t)}</h2></div>
  <div class="mb say1"><h3>${lico('quote')}${T('say3')}</h3><p>${L(m.s)}</p></div><div class="mb tru"><h3>${lico('eye')}${T('truth')}</h3><p>${L(m.w)}</p></div><div class="mb do"><h3>${lico('ok')}${T('doit')}</h3><p>${L(m.d).replace(/\*\d{4}/g,tel)}</p></div></article>`};
