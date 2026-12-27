@@ -61,7 +61,7 @@ const learn=()=>`<section class="band"><div class="in"><h1>${T('learnH')}</h1><p
  <section class="band y"><div class="in"><h2>${T('trustH')}</h2><ul class="tl three3">${TXT.trust.map(([a,b],i)=>tile(`<span class="ic">${lico(['screen','wave','id'][i])}</span>`,L(a),L(b))).join('')}</ul></div></section>
  <section class="band b"><div class="in"><h2>${T('sayH')}</h2><ul class="say">${TXT.say.map(s=>`<li>${L(s)}</li>`).join('')}</ul></div></section>
  <section class="band"><div class="in"><h2>${T('prepH')}</h2><ul class="tl three3">${TXT.prep.map(([a,b],i)=>tile(`<span class="ic">${lico(['key','save','bell','mute','house','talk'][i])}</span>`,L(a),L(b))).join('')}</ul><ul class="mo">${['methods','quiz'].map(v=>card(v,TXT.nav[v][li],L(TXT.more[v]),mico(v))).join('')}</ul></div></section>`;
-const video=()=>{const l=LANGS[film??li];return `<video controls playsinline preload="metadata" poster="film-${l}.jpg?v=20261227c" src="film-${l}.mp4?v=20261227i" aria-label="${T('watch')}"></video>`};
+const video=()=>{const l=LANGS[film??li];return `<video controls playsinline preload="metadata" poster="film-${l}.jpg?v=20261227j" src="film-${l}.mp4?v=20261227j" aria-label="${T('watch')}"></video>`};
 // one scam at a time: arrows, swipe, or pick a picture
 // the whole scam fits one screen: fit() picks the lightest layout that does (3 and 4 = one part open at a time)
 let lvl=0,part=0;
